@@ -1,0 +1,195 @@
+{
+  "entities": {
+    "OperatorProfile": {
+      "title": "OperatorProfile",
+      "description": "Authenticated industrial operator profile and plant preference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Operator display name" },
+        "email": { "type": "string", "description": "Operator email" },
+        "role": { "type": "string", "enum": ["Lead Reliability Engineer", "Maintenance Technician", "Plant Operator"] },
+        "selectedFactory": { "type": "string", "description": "Active plant assignment" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "role", "selectedFactory", "createdAt", "updatedAt"]
+    },
+    "IndustrialMachine": {
+      "title": "IndustrialMachine",
+      "description": "Tracked industrial equipment and latest telemetry state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "machineType": { "type": "string" },
+        "manufacturer": { "type": "string" },
+        "modelNumber": { "type": "string" },
+        "factoryName": { "type": "string" },
+        "operationalState": { "type": "string", "enum": ["RUNNING", "WARNING", "CRITICAL", "MAINTENANCE", "OFFLINE"] },
+        "riskLevel": { "type": "string", "enum": ["LOW", "MODERATE", "HIGH", "CRITICAL"] },
+        "healthScore": { "type": "number" },
+        "temperatureC": { "type": "number" },
+        "vibrationMmS": { "type": "number" },
+        "rpm": { "type": "number" },
+        "currentA": { "type": "number" },
+        "pressureBar": { "type": "number" },
+        "operatingHours": { "type": "number" },
+        "installedDate": { "type": "string" },
+        "activeScenario": { "type": "string" },
+        "simulationFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "code", "name", "machineType", "manufacturer", "modelNumber", "factoryName", "operationalState", "riskLevel", "healthScore", "temperatureC", "vibrationMmS", "rpm", "currentA", "pressureBar", "operatingHours", "installedDate", "activeScenario", "simulationFlag", "createdAt", "updatedAt"]
+    },
+    "IndustrialIncident": {
+      "title": "IndustrialIncident",
+      "description": "Multimodal industrial incident investigation and spatial fault link.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "incidentCode": { "type": "string" },
+        "machineId": { "type": "string" },
+        "machineName": { "type": "string" },
+        "title": { "type": "string" },
+        "severity": { "type": "string", "enum": ["LOW", "MODERATE", "HIGH", "CRITICAL"] },
+        "status": { "type": "string", "enum": ["OPEN", "INVESTIGATING", "AWAITING_APPROVAL", "IN_MAINTENANCE", "VERIFIED_RESOLVED", "ESCALATED", "REJECTED"] },
+        "riskScore": { "type": "number" },
+        "modalities": { "type": "array" },
+        "primaryComponentId": { "type": "string" },
+        "primaryMeshId": { "type": "string" },
+        "primaryFaultType": { "type": "string" },
+        "summary": { "type": "string" },
+        "assignedEngineer": { "type": "string" },
+        "operatorNotes": { "type": "string" },
+        "observedOrPredicted": { "type": "string", "enum": ["OBSERVED", "PREDICTED", "SIMULATED"] },
+        "simulationFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "incidentCode", "machineId", "machineName", "title", "severity", "status", "riskScore", "modalities", "primaryComponentId", "primaryMeshId", "primaryFaultType", "summary", "assignedEngineer", "operatorNotes", "observedOrPredicted", "simulationFlag", "createdAt", "updatedAt"]
+    },
+    "AgentInvestigation": {
+      "title": "AgentInvestigation",
+      "description": "Ten-agent collaborative multimodal investigation record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "machineId": { "type": "string" },
+        "incidentId": { "type": "string" },
+        "scenarioLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["RUNNING", "COMPLETED", "FAILED"] },
+        "fusionSummary": { "type": "string" },
+        "contradictions": { "type": "string" },
+        "missingModalities": { "type": "array" },
+        "recommendedAction": { "type": "string" },
+        "primaryHypothesis": { "type": "string" },
+        "hypothesesSummary": { "type": "string" },
+        "validatedComponentId": { "type": "string" },
+        "validatedMeshId": { "type": "string" },
+        "confidence": { "type": "number" },
+        "uncertaintyNote": { "type": "string" },
+        "agentResults": { "type": "array" },
+        "simulationFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "machineId", "incidentId", "scenarioLabel", "status", "fusionSummary", "contradictions", "missingModalities", "recommendedAction", "primaryHypothesis", "hypothesesSummary", "validatedComponentId", "validatedMeshId", "confidence", "uncertaintyNote", "agentResults", "simulationFlag", "createdAt", "updatedAt"]
+    },
+    "MaintenanceWorkOrder": {
+      "title": "MaintenanceWorkOrder",
+      "description": "Human-approved maintenance work order and post-maintenance verification record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderCode": { "type": "string" },
+        "machineId": { "type": "string" },
+        "machineName": { "type": "string" },
+        "incidentId": { "type": "string" },
+        "componentId": { "type": "string" },
+        "title": { "type": "string" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+        "approvalStatus": { "type": "string", "enum": ["PENDING_APPROVAL", "APPROVED", "IN_PROGRESS", "COMPLETED", "VERIFIED", "REJECTED"] },
+        "technician": { "type": "string" },
+        "scheduledWindow": { "type": "string" },
+        "checklistSummary": { "type": "string" },
+        "completionNotes": { "type": "string" },
+        "verificationNotes": { "type": "string" },
+        "preHealthScore": { "type": "number" },
+        "postHealthScore": { "type": "number" },
+        "simulationFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderCode", "machineId", "machineName", "incidentId", "componentId", "title", "priority", "approvalStatus", "technician", "scheduledWindow", "checklistSummary", "completionNotes", "verificationNotes", "preHealthScore", "postHealthScore", "simulationFlag", "createdAt", "updatedAt"]
+    },
+    "ImmersiveSession": {
+      "title": "ImmersiveSession",
+      "description": "AR inspection, VR walkthrough, and maintenance training session record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sessionType": { "type": "string", "enum": ["TRAINING", "AR_INSPECTION", "VR_WALKTHROUGH"] },
+        "scenarioId": { "type": "string" },
+        "scenarioTitle": { "type": "string" },
+        "machineId": { "type": "string" },
+        "selectedComponents": { "type": "array" },
+        "notes": { "type": "string" },
+        "score": { "type": "number" },
+        "completionStatus": { "type": "string", "enum": ["IN_PROGRESS", "COMPLETED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionType", "scenarioId", "scenarioTitle", "machineId", "selectedComponents", "notes", "score", "completionStatus", "createdAt", "updatedAt"]
+    },
+    "AnalyticsReport": {
+      "title": "AnalyticsReport",
+      "description": "Generated engineering report or audit entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reportType": { "type": "string", "enum": ["INVESTIGATION", "MACHINE_HEALTH", "PREDICTIVE", "AGENT_PERFORMANCE", "AUDIT"] },
+        "title": { "type": "string" },
+        "machineId": { "type": "string" },
+        "summary": { "type": "string" },
+        "csvPayload": { "type": "string" },
+        "simulationFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reportType", "title", "machineId", "summary", "csvPayload", "simulationFlag", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/OperatorProfile" },
+      "description": "Authenticated operator profile scoped by Firebase UID."
+    },
+    "/users/{userId}/machines/{machineId}": {
+      "schema": { "$ref": "#/entities/IndustrialMachine" },
+      "description": "User-scoped industrial machine registry and telemetry state."
+    },
+    "/users/{userId}/incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/IndustrialIncident" },
+      "description": "User-scoped incident investigation records."
+    },
+    "/users/{userId}/investigations/{investigationId}": {
+      "schema": { "$ref": "#/entities/AgentInvestigation" },
+      "description": "User-scoped 10-agent orchestration runs and spatial mesh findings."
+    },
+    "/users/{userId}/work_orders/{workOrderId}": {
+      "schema": { "$ref": "#/entities/MaintenanceWorkOrder" },
+      "description": "User-scoped human-approved maintenance work orders."
+    },
+    "/users/{userId}/training_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ImmersiveSession" },
+      "description": "User-scoped AR/VR inspection and maintenance training sessions."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/AnalyticsReport" },
+      "description": "User-scoped exported reports and audit entries."
+    }
+  }
+}

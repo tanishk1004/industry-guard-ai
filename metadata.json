@@ -1,0 +1,6 @@
+{
+  "name": "Industrial-Guard X",
+  "description": "Multimodal collaborative AI platform for industrial failure investigation, predictive maintenance, and interactive 3D digital twin X-ray diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

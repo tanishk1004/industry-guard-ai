@@ -1,0 +1,270 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidProfile(data, userId) {
+      return data.userId == userId &&
+             isValidStr(data.displayName, 1, 100) &&
+             isValidStr(data.email, 0, 150) &&
+             data.role in ['Lead Reliability Engineer', 'Maintenance Technician', 'Plant Operator'] &&
+             isValidStr(data.selectedFactory, 1, 100) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMachine(data, userId) {
+      return data.userId == userId &&
+             isValidStr(data.code, 1, 20) &&
+             isValidStr(data.name, 1, 100) &&
+             isValidStr(data.machineType, 1, 60) &&
+             isValidStr(data.manufacturer, 1, 80) &&
+             isValidStr(data.modelNumber, 1, 60) &&
+             isValidStr(data.factoryName, 1, 80) &&
+             data.operationalState in ['RUNNING', 'WARNING', 'CRITICAL', 'MAINTENANCE', 'OFFLINE'] &&
+             data.riskLevel in ['LOW', 'MODERATE', 'HIGH', 'CRITICAL'] &&
+             data.healthScore is number && data.healthScore >= 0 && data.healthScore <= 100 &&
+             data.temperatureC is number && data.temperatureC >= -50 && data.temperatureC <= 500 &&
+             data.vibrationMmS is number && data.vibrationMmS >= 0 && data.vibrationMmS <= 200 &&
+             data.rpm is number && data.rpm >= 0 && data.rpm <= 30000 &&
+             data.currentA is number && data.currentA >= 0 && data.currentA <= 2000 &&
+             data.pressureBar is number && data.pressureBar >= 0 && data.pressureBar <= 500 &&
+             data.operatingHours is number && data.operatingHours >= 0 && data.operatingHours <= 1000000 &&
+             isValidStr(data.installedDate, 1, 30) &&
+             isValidStr(data.activeScenario, 1, 80) &&
+             data.simulationFlag is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidIncident(data, userId) {
+      return data.userId == userId &&
+             isValidStr(data.incidentCode, 1, 30) &&
+             isValidStr(data.machineId, 1, 64) &&
+             isValidStr(data.machineName, 1, 100) &&
+             isValidStr(data.title, 1, 160) &&
+             data.severity in ['LOW', 'MODERATE', 'HIGH', 'CRITICAL'] &&
+             data.status in ['OPEN', 'INVESTIGATING', 'AWAITING_APPROVAL', 'IN_MAINTENANCE', 'VERIFIED_RESOLVED', 'ESCALATED', 'REJECTED'] &&
+             data.riskScore is number && data.riskScore >= 0 && data.riskScore <= 100 &&
+             data.modalities is list && data.modalities.size() <= 6 &&
+             (data.modalities.size() == 0 || data.modalities[0] is string) &&
+             isValidStr(data.primaryComponentId, 0, 64) &&
+             isValidStr(data.primaryMeshId, 0, 64) &&
+             isValidStr(data.primaryFaultType, 0, 100) &&
+             isValidStr(data.summary, 0, 2000) &&
+             isValidStr(data.assignedEngineer, 0, 100) &&
+             isValidStr(data.operatorNotes, 0, 2000) &&
+             data.observedOrPredicted in ['OBSERVED', 'PREDICTED', 'SIMULATED'] &&
+             data.simulationFlag is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidInvestigation(data, userId) {
+      return data.userId == userId &&
+             isValidStr(data.machineId, 1, 64) &&
+             isValidStr(data.incidentId, 0, 64) &&
+             isValidStr(data.scenarioLabel, 1, 120) &&
+             data.status in ['RUNNING', 'COMPLETED', 'FAILED'] &&
+             isValidStr(data.fusionSummary, 0, 3000) &&
+             isValidStr(data.contradictions, 0, 1500) &&
+             data.missingModalities is list && data.missingModalities.size() <= 6 &&
+             (data.missingModalities.size() == 0 || data.missingModalities[0] is string) &&
+             isValidStr(data.recommendedAction, 0, 1500) &&
+             isValidStr(data.primaryHypothesis, 0, 300) &&
+             isValidStr(data.hypothesesSummary, 0, 3000) &&
+             isValidStr(data.validatedComponentId, 0, 64) &&
+             isValidStr(data.validatedMeshId, 0, 64) &&
+             data.confidence is number && data.confidence >= 0 && data.confidence <= 1 &&
+             isValidStr(data.uncertaintyNote, 0, 1000) &&
+             data.agentResults is list && data.agentResults.size() <= 10 &&
+             data.simulationFlag is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWorkOrder(data, userId) {
+      return data.userId == userId &&
+             isValidStr(data.orderCode, 1, 30) &&
+             isValidStr(data.machineId, 1, 64) &&
+             isValidStr(data.machineName, 1, 100) &&
+             isValidStr(data.incidentId, 0, 64) &&
+             isValidStr(data.componentId, 0, 64) &&
+             isValidStr(data.title, 1, 160) &&
+             data.priority in ['LOW', 'MEDIUM', 'HIGH', 'URGENT'] &&
+             data.approvalStatus in ['PENDING_APPROVAL', 'APPROVED', 'IN_PROGRESS', 'COMPLETED', 'VERIFIED', 'REJECTED'] &&
+             isValidStr(data.technician, 1, 100) &&
+             isValidStr(data.scheduledWindow, 1, 80) &&
+             isValidStr(data.checklistSummary, 0, 1500) &&
+             isValidStr(data.completionNotes, 0, 2000) &&
+             isValidStr(data.verificationNotes, 0, 2000) &&
+             data.preHealthScore is number && data.preHealthScore >= 0 && data.preHealthScore <= 100 &&
+             data.postHealthScore is number && data.postHealthScore >= 0 && data.postHealthScore <= 100 &&
+             data.simulationFlag is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTrainingSession(data, userId) {
+      return data.userId == userId &&
+             data.sessionType in ['TRAINING', 'AR_INSPECTION', 'VR_WALKTHROUGH'] &&
+             isValidStr(data.scenarioId, 1, 64) &&
+             isValidStr(data.scenarioTitle, 1, 140) &&
+             isValidStr(data.machineId, 1, 64) &&
+             data.selectedComponents is list && data.selectedComponents.size() <= 20 &&
+             (data.selectedComponents.size() == 0 || data.selectedComponents[0] is string) &&
+             isValidStr(data.notes, 0, 2000) &&
+             data.score is number && data.score >= 0 && data.score <= 100 &&
+             data.completionStatus in ['IN_PROGRESS', 'COMPLETED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidReport(data, userId) {
+      return data.userId == userId &&
+             data.reportType in ['INVESTIGATION', 'MACHINE_HEALTH', 'PREDICTIVE', 'AGENT_PERFORMANCE', 'AUDIT'] &&
+             isValidStr(data.title, 1, 160) &&
+             isValidStr(data.machineId, 0, 64) &&
+             isValidStr(data.summary, 1, 4000) &&
+             isValidStr(data.csvPayload, 0, 12000) &&
+             data.simulationFlag is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'email', 'role', 'selectedFactory', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'role', 'selectedFactory', 'createdAt', 'updatedAt']) &&
+                       isValidProfile(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidProfile(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'role', 'selectedFactory', 'updatedAt']);
+      allow delete: if false;
+
+      match /machines/{machineId} {
+        allow get: if isOwner(userId) && isValidId(machineId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(machineId) &&
+                         incoming().keys().hasAll(['userId', 'code', 'name', 'machineType', 'manufacturer', 'modelNumber', 'factoryName', 'operationalState', 'riskLevel', 'healthScore', 'temperatureC', 'vibrationMmS', 'rpm', 'currentA', 'pressureBar', 'operatingHours', 'installedDate', 'activeScenario', 'simulationFlag', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'code', 'name', 'machineType', 'manufacturer', 'modelNumber', 'factoryName', 'operationalState', 'riskLevel', 'healthScore', 'temperatureC', 'vibrationMmS', 'rpm', 'currentA', 'pressureBar', 'operatingHours', 'installedDate', 'activeScenario', 'simulationFlag', 'createdAt', 'updatedAt']) &&
+                         isValidMachine(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(machineId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidMachine(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['code', 'name', 'machineType', 'manufacturer', 'modelNumber', 'factoryName', 'operationalState', 'riskLevel', 'healthScore', 'temperatureC', 'vibrationMmS', 'rpm', 'currentA', 'pressureBar', 'operatingHours', 'installedDate', 'activeScenario', 'simulationFlag', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(machineId);
+      }
+
+      match /incidents/{incidentId} {
+        allow get: if isOwner(userId) && isValidId(incidentId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(incidentId) &&
+                         incoming().keys().hasAll(['userId', 'incidentCode', 'machineId', 'machineName', 'title', 'severity', 'status', 'riskScore', 'modalities', 'primaryComponentId', 'primaryMeshId', 'primaryFaultType', 'summary', 'assignedEngineer', 'operatorNotes', 'observedOrPredicted', 'simulationFlag', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'incidentCode', 'machineId', 'machineName', 'title', 'severity', 'status', 'riskScore', 'modalities', 'primaryComponentId', 'primaryMeshId', 'primaryFaultType', 'summary', 'assignedEngineer', 'operatorNotes', 'observedOrPredicted', 'simulationFlag', 'createdAt', 'updatedAt']) &&
+                         isValidIncident(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(incidentId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         existing().status != 'VERIFIED_RESOLVED' &&
+                         isValidIncident(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['severity', 'status', 'riskScore', 'modalities', 'primaryComponentId', 'primaryMeshId', 'primaryFaultType', 'summary', 'assignedEngineer', 'operatorNotes', 'observedOrPredicted', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(incidentId);
+      }
+
+      match /investigations/{investigationId} {
+        allow get: if isOwner(userId) && isValidId(investigationId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(investigationId) &&
+                         incoming().keys().hasAll(['userId', 'machineId', 'incidentId', 'scenarioLabel', 'status', 'fusionSummary', 'contradictions', 'missingModalities', 'recommendedAction', 'primaryHypothesis', 'hypothesesSummary', 'validatedComponentId', 'validatedMeshId', 'confidence', 'uncertaintyNote', 'agentResults', 'simulationFlag', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'machineId', 'incidentId', 'scenarioLabel', 'status', 'fusionSummary', 'contradictions', 'missingModalities', 'recommendedAction', 'primaryHypothesis', 'hypothesesSummary', 'validatedComponentId', 'validatedMeshId', 'confidence', 'uncertaintyNote', 'agentResults', 'simulationFlag', 'createdAt', 'updatedAt']) &&
+                         isValidInvestigation(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(investigationId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidInvestigation(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['incidentId', 'status', 'fusionSummary', 'contradictions', 'missingModalities', 'recommendedAction', 'primaryHypothesis', 'hypothesesSummary', 'validatedComponentId', 'validatedMeshId', 'confidence', 'uncertaintyNote', 'agentResults', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(investigationId);
+      }
+
+      match /work_orders/{workOrderId} {
+        allow get: if isOwner(userId) && isValidId(workOrderId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(workOrderId) &&
+                         incoming().keys().hasAll(['userId', 'orderCode', 'machineId', 'machineName', 'incidentId', 'componentId', 'title', 'priority', 'approvalStatus', 'technician', 'scheduledWindow', 'checklistSummary', 'completionNotes', 'verificationNotes', 'preHealthScore', 'postHealthScore', 'simulationFlag', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'orderCode', 'machineId', 'machineName', 'incidentId', 'componentId', 'title', 'priority', 'approvalStatus', 'technician', 'scheduledWindow', 'checklistSummary', 'completionNotes', 'verificationNotes', 'preHealthScore', 'postHealthScore', 'simulationFlag', 'createdAt', 'updatedAt']) &&
+                         isValidWorkOrder(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(workOrderId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         existing().approvalStatus != 'VERIFIED' &&
+                         isValidWorkOrder(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['priority', 'approvalStatus', 'technician', 'scheduledWindow', 'checklistSummary', 'completionNotes', 'verificationNotes', 'postHealthScore', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(workOrderId);
+      }
+
+      match /training_sessions/{sessionId} {
+        allow get: if isOwner(userId) && isValidId(sessionId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(sessionId) &&
+                         incoming().keys().hasAll(['userId', 'sessionType', 'scenarioId', 'scenarioTitle', 'machineId', 'selectedComponents', 'notes', 'score', 'completionStatus', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'sessionType', 'scenarioId', 'scenarioTitle', 'machineId', 'selectedComponents', 'notes', 'score', 'completionStatus', 'createdAt', 'updatedAt']) &&
+                         isValidTrainingSession(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(sessionId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTrainingSession(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['selectedComponents', 'notes', 'score', 'completionStatus', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(sessionId);
+      }
+
+      match /reports/{reportId} {
+        allow get: if isOwner(userId) && isValidId(reportId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(reportId) &&
+                         incoming().keys().hasAll(['userId', 'reportType', 'title', 'machineId', 'summary', 'csvPayload', 'simulationFlag', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'reportType', 'title', 'machineId', 'summary', 'csvPayload', 'simulationFlag', 'createdAt', 'updatedAt']) &&
+                         isValidReport(incoming(), userId);
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(reportId);
+      }
+    }
+  }
+}

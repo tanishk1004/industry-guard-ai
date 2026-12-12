@@ -1,0 +1,1775 @@
+# INDUSTRIAL-GUARD X
+## ULTIMATE MASTER DEVELOPMENT PROMPT FOR EMERGENT AI
+
+**Project title:** INDUSTRIAL-GUARD X â€” Multimodal Collaborative AI for Industrial Failure Investigation, Predictive Intelligence and Autonomous Maintenance.
+
+**Competition:** HACKSPARK 2026  
+**Domain:** Industrial AI â€” Smart Automation  
+**Core technologies:** Multimodal Machine Learning, Collaborative Multi-Agent AI, Industrial IoT, Predictive Maintenance, Explainable AI and Digital Twin.
+
+# PART 1 â€” PROJECT VISION
+
+Develop a complete, advanced, production-oriented industrial AI software platform called INDUSTRIAL-GUARD X.
+
+The platform must function as an intelligent industrial monitoring, investigation and predictive maintenance system.
+
+It must combine six types of industrial information:
+
+1. Machine images and videos.
+2. Industrial audio recordings.
+3. Thermal and infrared images.
+4. Vibration signals.
+5. Real-time machine sensor readings.
+6. Maintenance documents and historical operational records.
+
+The system must use ten specialised AI agents that collaborate to investigate equipment abnormalities, identify possible failure causes, predict machine deterioration, recommend maintenance and verify completed interventions.
+
+### Core innovation
+
+Build an evidence-driven industrial intelligence system that does not merely detect machine abnormalities.
+
+It must understand relationships between multiple machine observations, investigate competing explanations, evaluate uncertainty and generate explainable recommendations.
+
+The application must demonstrate that collaborative multimodal intelligence can provide better industrial investigation than isolated machine-learning models.
+
+IMPORTANT:
+- Build a working application, not a static UI.
+- Connect frontend, backend, database and AI modules.
+- Use real datasets and trained inference pipelines where feasible.
+- Never fabricate model accuracy or claim simulated readings are real.
+- Keep simulated and real data clearly separated.
+
+# PART 2 â€” INDUSTRY-GRADE UI/UX DESIGN
+
+This is a critical requirement.
+
+The application must look like a premium industrial IoT operations platform used in modern manufacturing facilities.
+
+Do not create a generic admin dashboard, ordinary AI chatbot interface or standard student project template.
+
+## Visual identity
+
+Product appearance:
+- Advanced industrial operations command centre.
+- Smart manufacturing control room.
+- Industrial SCADA-inspired monitoring.
+- Digital factory intelligence platform.
+- Professional enterprise SaaS experience.
+
+### Colour system
+
+Primary background: Deep industrial navy (#0B1220).
+
+Secondary background: Graphite (#111C2D).
+
+Card background: (#172437).
+
+Primary accent: Electric cyan (#00C8E8).
+
+Secondary accent: Industrial blue (#3478F6).
+
+Success: Green (#22C55E).
+
+Warning: Amber (#F59E0B).
+
+Critical: Red (#EF4444).
+
+Text: White (#F8FAFC).
+
+Secondary text: Slate (#94A3B8).
+
+Use these colours consistently.
+
+Critical warnings must be visually distinct without overwhelming the entire interface.
+
+### Typography
+
+Use:
+- Inter or Manrope.
+- Clear heading hierarchy.
+- Readable numeric values.
+- Consistent industrial data labels.
+- Tabular numbers for telemetry and KPIs.
+
+### Interface behaviour
+
+Implement:
+- Responsive sidebar.
+- Collapsible navigation.
+- Command-centre top navigation.
+- Breadcrumb navigation.
+- Interactive charts.
+- Animated status indicators.
+- Real-time update notifications.
+- Smooth page transitions.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Confirmation dialogs.
+- Toast notifications.
+- Search and filtering.
+- Accessible keyboard navigation.
+
+Use Lucide icons consistently.
+
+## Main application layout
+
+Create:
+
+LEFT SIDEBAR:
+- Industrial logo and project name.
+- Factory selector.
+- Navigation.
+- System health indicator.
+- User profile.
+
+TOP NAVIGATION:
+- Global search.
+- Selected factory.
+- System connection status.
+- Notification centre.
+- Current time.
+- User profile.
+
+MAIN CONTENT:
+- Page heading.
+- Contextual actions.
+- Industrial analytics.
+- Monitoring cards.
+- Data tables.
+- Interactive visualisations.
+
+RIGHT CONTEXT PANEL:
+Where appropriate, display:
+- Selected machine.
+- Current health.
+- Active alerts.
+- Agent activity.
+- Recommended actions.
+
+# PART 3 â€” APPLICATION MODULES AND UI DESIGN
+
+Build all of these pages with real functionality.
+
+## PAGE 1: INDUSTRIAL COMMAND CENTER
+
+This is the main dashboard.
+
+Display:
+
+TOP KPI CARDS:
+- Total machines.
+- Healthy machines.
+- Machines requiring attention.
+- Active incidents.
+- High-risk equipment.
+- Pending maintenance.
+
+MAIN VISUALISATIONS:
+1. Factory equipment status distribution.
+2. Machine health trends.
+3. Incident frequency over time.
+4. Vibration trends.
+5. Temperature trends.
+6. Energy consumption.
+7. Maintenance activity.
+8. AI agent execution activity.
+
+MACHINE STATUS TABLE:
+
+Columns:
+- Machine ID.
+- Machine name.
+- Machine type.
+- Health score.
+- Temperature.
+- Vibration.
+- RPM.
+- Operational state.
+- Risk level.
+- Last updated.
+- View details.
+
+Create an industrial operations overview with live updates through WebSockets.
+
+Include a factory activity feed.
+
+## PAGE 2: FACTORY MONITOR
+
+Create a visually interactive industrial factory floor.
+
+Show:
+- Production machines.
+- Electric motors.
+- Pumps.
+- Fans.
+- Conveyor belts.
+- Inspection stations.
+- Machine connectivity.
+
+Use a factory floor plan or interactive 2D/3D visualisation.
+
+Every machine must be clickable.
+
+On selection, display:
+- Machine details.
+- Current operational status.
+- Sensor readings.
+- Historical health.
+- Current incidents.
+- AI investigation results.
+- Maintenance records.
+
+Use animated status indicators:
+- Green: Normal.
+- Amber: Warning.
+- Red: Critical.
+- Grey: Offline.
+
+## PAGE 3: MACHINE MANAGEMENT
+
+Create a professional equipment management interface.
+
+Features:
+- Add equipment.
+- Edit equipment.
+- Delete equipment.
+- Search and filter.
+- Machine category management.
+- Manufacturer and model.
+- Installation date.
+- Operating hours.
+- Factory assignment.
+- Sensor configuration.
+
+Machine profile must contain:
+- Equipment overview.
+- Health trends.
+- Sensor history.
+- Maintenance timeline.
+- Active alerts.
+- Related investigations.
+
+## PAGE 4: MULTIMODAL INTELLIGENCE LAB
+
+Create an advanced multimodal AI workspace.
+
+Use six separate input panels.
+
+### Vision input
+- Upload PNG, JPG and supported video formats.
+- Display preview.
+- Run visual inspection.
+- Show detection bounding boxes.
+- Show detected anomalies.
+- Show confidence and evidence.
+
+### Audio input
+- Upload WAV and supported audio formats.
+- Audio waveform.
+- Spectrogram.
+- Play recording.
+- Run acoustic anomaly detection.
+- Show classification and anomaly score.
+
+### Thermal input
+- Upload infrared images.
+- Show temperature distribution when the source contains valid thermal measurements.
+- Detect hotspots.
+- Display thermal analysis.
+
+Do not infer physical temperatures from ordinary RGB images.
+
+### Vibration input
+- Upload CSV or supported signal files.
+- Select the vibration column.
+- Configure sampling frequency.
+- Display waveform.
+- Display FFT spectrum.
+- Extract statistical features.
+- Run vibration anomaly detection.
+
+### Sensor input
+- Upload CSV.
+- Map columns.
+- Select machine.
+- Configure timestamp.
+- Analyse trends.
+- Detect anomalies.
+
+### Document input
+- Upload PDFs and maintenance reports.
+- Extract text.
+- Search maintenance information.
+- Display relevant source passages.
+
+Provide a unified analysis button:
+
+RUN MULTIMODAL INVESTIGATION.
+
+## PAGE 5: AI AGENT COMMAND CENTER
+
+Create a visually impressive agent orchestration interface.
+
+Display ten specialised agents as connected nodes.
+
+Each agent must have:
+- Name.
+- Unique ID.
+- Icon.
+- Status.
+- Input.
+- Output.
+- Findings.
+- Execution time.
+- Confidence.
+- Evidence references.
+
+Show the communication graph between agents.
+
+Use animated connections when agents exchange messages.
+
+Include:
+- Execution timeline.
+- Agent activity log.
+- Individual agent detail panel.
+- Investigation state.
+- Error reporting.
+- Retry action.
+
+### Ten agents
+
+1. Vision Agent.
+2. Audio Agent.
+3. Vibration Agent.
+4. Thermal Agent.
+5. Sensor Agent.
+6. Multimodal Fusion Agent.
+7. Root-Cause Investigation Agent.
+8. Risk Assessment Agent.
+9. Maintenance Planning Agent.
+10. Verification Agent.
+
+Implement these agents through a real backend orchestration workflow using LangGraph.
+
+Do not simulate ten independent chatbots.
+
+## PAGE 6: INCIDENT INVESTIGATION CENTER
+
+Build a professional industrial incident investigation workspace.
+
+Show:
+- Incident ID.
+- Machine.
+- Severity.
+- Detection timestamp.
+- Modalities involved.
+- Agent findings.
+- Supporting evidence.
+- Contradictory evidence.
+- Root-cause hypotheses.
+- Risk score.
+- Recommended actions.
+
+Provide a visual evidence timeline.
+
+Include competing hypotheses and show why each is supported or contradicted.
+
+Allow:
+- Assign investigation.
+- Add notes.
+- Approve recommendations.
+- Reject recommendations.
+- Escalate incidents.
+- Generate incident reports.
+
+## PAGE 7: PREDICTIVE MAINTENANCE
+
+Create a professional predictive analytics workspace.
+
+Display:
+- Equipment health.
+- Anomaly scores.
+- Historical machine condition.
+- Failure prediction.
+- Degradation trends.
+- Maintenance priorities.
+- Model evaluation metrics.
+
+Use interactive time-series charts.
+
+Show actual historical readings separately from predicted values.
+
+Display model confidence and limitations.
+
+Support:
+- Random Forest.
+- XGBoost.
+- Isolation Forest.
+- LSTM.
+- Suitable time-series models.
+
+Remaining useful life estimation must only be enabled when a validated training target and appropriate model are available.
+
+## PAGE 8: DIGITAL TWIN
+
+Build an interactive industrial digital twin.
+
+Represent a virtual factory containing:
+- Three industrial machines initially.
+- Motors.
+- Pumps.
+- Conveyors.
+- Sensor points.
+- Machine connections.
+
+Provide machine status visualisation.
+
+Allow users to inspect equipment and understand its operational state.
+
+Use Three.js or React Three Fiber if a performant 3D interface is feasible. Otherwise implement a high-quality interactive 2D factory floor.
+
+## PAGE 9: SCENARIO SIMULATOR
+
+Build an industrial event simulation module.
+
+Allow users to simulate:
+
+- Abnormal vibration.
+- Motor overheating.
+- Abnormal acoustic patterns.
+- Reduced RPM.
+- Pressure changes.
+- Equipment shutdown.
+- Multiple simultaneous abnormalities.
+
+Compare:
+- Baseline operation.
+- Abnormal operation.
+- Predicted future condition.
+- Alternative maintenance strategies.
+- Simulated outcomes.
+
+Clearly distinguish predictions and simulated scenarios from actual equipment measurements.
+
+## PAGE 10: MAINTENANCE MANAGEMENT
+
+Create a maintenance management interface.
+
+Features:
+- Maintenance work orders.
+- Technician assignments.
+- Equipment history.
+- Maintenance priority.
+- Approval status.
+- Scheduled maintenance.
+- Completion notes.
+- Post-maintenance evidence.
+
+Include a maintenance calendar and work order table.
+
+## PAGE 11: EXPLAINABLE AI COPILOT
+
+Create an industrial AI assistant.
+
+It must answer questions using actual application data and retrieved technical documentation.
+
+Example questions:
+
+- Why is Machine M001 at risk?
+- Which agents detected abnormalities?
+- What evidence supports the suspected bearing problem?
+- What other root causes were considered?
+- Which machines require inspection?
+- Did the previous maintenance resolve the incident?
+- What are the recommended maintenance steps?
+
+Display evidence citations and clearly distinguish facts, predictions and recommendations.
+
+## PAGE 12: REPORTS AND ANALYTICS
+
+Generate downloadable:
+- Machine health reports.
+- Incident investigation reports.
+- Root-cause analysis reports.
+- Predictive maintenance reports.
+- Agent performance reports.
+- Factory analytics reports.
+
+Support PDF and CSV exports.
+
+# PART 4 â€” REAL INDUSTRIAL DATASETS
+
+This is one of the most important development requirements.
+
+Integrate the following publicly available datasets.
+
+Do not merely mention these datasets in documentation. Build actual dataset loaders, preprocessing pipelines, model training scripts and inference integration.
+
+## DATASET 1 â€” MIMII INDUSTRIAL SOUND DATASET
+
+Official source:
+https://zenodo.org/records/3384388
+
+Purpose:
+Industrial acoustic anomaly detection.
+
+Contains:
+- Valves.
+- Pumps.
+- Fans.
+- Slide rails.
+- Normal recordings.
+- Abnormal recordings.
+
+Build:
+- Audio preprocessing.
+- Resampling.
+- Log-mel spectrogram extraction.
+- MFCC features.
+- Normal/anomalous classification.
+- Acoustic anomaly scoring.
+
+Models:
+- YAMNet embeddings.
+- AST or CNN-based audio classifier.
+- Autoencoder-based anomaly detection.
+
+Output:
+Normal / anomalous, anomaly score, predicted acoustic condition and evidence.
+
+Also support:
+https://zenodo.org/records/4740355
+
+MIMII DUE for domain-shift evaluation across operational and environmental conditions.
+
+## DATASET 2 â€” CWRU BEARING DATASET
+
+Official source:
+https://engineering.case.edu/bearingdatacenter
+
+Purpose:
+Bearing fault analysis.
+
+Build:
+- MATLAB file loader.
+- Vibration extraction.
+- Signal segmentation.
+- FFT analysis.
+- Statistical feature extraction.
+- Bearing condition classification.
+
+Analyse:
+- Healthy condition.
+- Inner race fault.
+- Outer race fault.
+- Rolling element fault.
+
+Train suitable:
+- Random Forest.
+- 1D CNN.
+- LSTM where sequential modelling is justified.
+
+Output:
+Bearing condition, fault class, confidence and signal evidence.
+
+## DATASET 3 â€” PADERBORN BEARING DATASET
+
+Official source:
+https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter
+
+Purpose:
+Advanced bearing condition monitoring.
+
+Use:
+- Vibration signals.
+- Motor current.
+- Speed.
+- Torque.
+- Radial load.
+- Temperature.
+
+Build a multimodal bearing-condition experiment using synchronised measurements provided by this dataset.
+
+Support cross-signal comparison.
+
+Use it to evaluate whether vibration and current together improve fault diagnosis.
+
+## DATASET 4 â€” MVTec AD INDUSTRIAL INSPECTION
+
+Official source:
+https://www.mvtec.com/research-teaching/datasets/mvtec-ad
+
+Purpose:
+Visual industrial defect detection.
+
+Categories include:
+- Bottle.
+- Cable.
+- Capsule.
+- Carpet.
+- Grid.
+- Hazelnut.
+- Leather.
+- Metal nut.
+- Pill.
+- Screw.
+- Tile.
+- Toothbrush.
+- Transistor.
+- Wood.
+- Zipper.
+
+Build:
+- Image preprocessing.
+- Normal/defect classification.
+- Anomaly localisation.
+- Segmentation.
+- Heatmap generation.
+- Defect visualisation.
+
+Models:
+- EfficientNet.
+- ResNet.
+- PatchCore or another suitable anomaly detection method.
+- YOLO for appropriate object-detection tasks.
+
+IMPORTANT:
+MVTec AD is a non-commercial research dataset under CC BY-NC-SA 4.0. Respect its terms. Do not use it for commercial deployment without the necessary rights.
+
+Also evaluate:
+https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2
+
+Use MVTec AD 2 as an additional challenging visual anomaly benchmark.
+
+## DATASET 5 â€” AI4I 2020 PREDICTIVE MAINTENANCE
+
+Official source:
+https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+
+Purpose:
+Machine failure prediction.
+
+Contains 10,000 records and 14 attributes.
+
+Important variables:
+- Air temperature.
+- Process temperature.
+- Rotational speed.
+- Torque.
+- Tool wear.
+- Machine type.
+- Machine failure.
+- Failure mode indicators.
+
+Build:
+- Data cleaning.
+- Feature engineering.
+- Classification.
+- Failure-mode prediction.
+- Risk scoring.
+- Model comparison.
+- Explainable predictions.
+
+Models:
+- Random Forest.
+- XGBoost.
+- Logistic Regression.
+- Explainable SHAP analysis.
+
+This dataset is synthetic and must be labelled as such in the interface and research documentation.
+
+Use it for structured predictive-maintenance modelling, not as proof of real-time multimodal industrial performance.
+
+## DATASET 6 â€” NASA PROGNOSTICS DATA REPOSITORY
+
+Official source:
+https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/
+
+Prioritise:
+- IMS Bearing Dataset.
+- FEMTO/PRONOSTIA Bearing Dataset.
+- C-MAPSS Turbofan Engine Degradation Dataset.
+- Milling Dataset.
+
+Purpose:
+Equipment degradation and prognostics.
+
+Build:
+- Time-series preprocessing.
+- Degradation tracking.
+- Sequence modelling.
+- Failure progression analysis.
+- Remaining useful life modelling when supported by the target.
+
+Do not combine unrelated machine types into a single unvalidated failure model.
+
+# PART 5 â€” DATASET MANAGEMENT CENTER
+
+Create a dedicated Dataset Management page.
+
+Display each dataset as a card.
+
+For every dataset display:
+
+- Dataset name.
+- Official source.
+- Modality.
+- Number of samples where verified.
+- File format.
+- Dataset status.
+- Download status.
+- Preprocessing status.
+- Training status.
+- Evaluation status.
+- Licence information.
+
+Provide buttons:
+
+1. View Dataset.
+2. Import Dataset.
+3. Validate Files.
+4. Preprocess.
+5. Train Model.
+6. Evaluate Model.
+7. View Metrics.
+8. Run Inference.
+
+Support:
+- CSV.
+- WAV.
+- FLAC where supported.
+- MAT.
+- PNG.
+- JPG.
+- TIFF.
+
+Implement a dataset registry.
+
+Store:
+- Dataset metadata.
+- Source URL.
+- Version.
+- Licence.
+- Data modality.
+- Preprocessing configuration.
+- Training configuration.
+- Model version.
+- Evaluation metrics.
+
+Do not automatically download very large datasets without user approval.
+
+Where downloading is unavailable, provide a manual dataset upload workflow.
+
+# PART 6 â€” MULTIMODAL AI ARCHITECTURE
+
+Build separate specialised models.
+
+VISION MODEL:
+Input: Industrial image/video.
+
+Output: Visual abnormalities and evidence.
+
+AUDIO MODEL:
+Input: Industrial audio.
+
+Output: Acoustic anomaly and classification.
+
+VIBRATION MODEL:
+Input: Vibration signal.
+
+Output: Mechanical condition and anomaly score.
+
+THERMAL MODEL:
+Input: Infrared image and valid temperature information.
+
+Output: Thermal anomaly and hotspot regions.
+
+SENSOR MODEL:
+Input: Machine telemetry.
+
+Output: Sensor anomalies and predictive features.
+
+FUSION MODEL:
+Input: Outputs of available modality models.
+
+Output:
+- Unified evidence state.
+- Correlated observations.
+- Contradictory findings.
+- Missing modality indicators.
+- Confidence and uncertainty.
+
+Implement a missing-modality strategy so the system can still operate when only audio and sensor data, or another subset, is available.
+
+Do not fabricate absent evidence.
+
+# PART 7 â€” TEN SPECIALISED AI AGENTS
+
+Implement the following agents.
+
+1. Vision Agent â€” industrial image and video investigation.
+2. Audio Agent â€” abnormal machine sound detection.
+3. Vibration Agent â€” mechanical signal diagnosis.
+4. Thermal Agent â€” infrared anomaly detection.
+5. Sensor Agent â€” telemetry analysis.
+6. Multimodal Fusion Agent â€” evidence correlation.
+7. Root-Cause Agent â€” competing fault hypotheses.
+8. Risk Agent â€” incident severity and uncertainty.
+9. Maintenance Agent â€” maintenance planning and work orders.
+10. Verification Agent â€” post-maintenance validation.
+
+Use LangGraph to orchestrate agents.
+
+Implement:
+- Shared investigation state.
+- Parallel perception.
+- Structured agent messages.
+- Evidence references.
+- Agent execution logs.
+- Retry and timeout controls.
+- Agent disagreement.
+- Human approval.
+- Final investigation reports.
+
+Every agent must actually invoke its assigned model or analysis service.
+
+The system must not use a single LLM response pretending to be ten independent AI agents.
+
+# PART 8 â€” RESEARCH CONTRIBUTION
+
+Implement three research-oriented features.
+
+### Innovation 1: Cross-Modal Evidence Correlation
+
+Investigate relationships between:
+- Acoustic abnormalities.
+- Vibration changes.
+- Thermal anomalies.
+- Sensor deviations.
+- Visual equipment conditions.
+
+Use timestamp alignment and confidence-aware evidence fusion.
+
+### Innovation 2: Collaborative Root-Cause Investigation
+
+The Root-Cause Agent must generate multiple hypotheses.
+
+Example:
+- Bearing degradation.
+- Mechanical imbalance.
+- Lubrication issue.
+
+For each hypothesis, show:
+- Supporting evidence.
+- Contradictory evidence.
+- Missing evidence.
+- Confidence.
+- Recommended verification.
+
+### Innovation 3: Predictive Intervention Intelligence
+
+Compare maintenance alternatives.
+
+Example:
+- Continue monitoring.
+- Schedule inspection.
+- Perform preventive maintenance.
+- Escalate to an engineer.
+
+Use a simulation model to compare estimated operational outcomes.
+
+Do not claim causal proof from observational correlations alone.
+
+# PART 9 â€” COMPLETE DATABASE
+
+Use MongoDB database:
+
+industrial_guard_x
+
+Collections:
+
+- users
+- factories
+- machines
+- sensors
+- sensor_readings
+- datasets
+- dataset_imports
+- model_registry
+- model_predictions
+- uploaded_files
+- agent_executions
+- agent_messages
+- evidence_records
+- investigations
+- incidents
+- root_cause_hypotheses
+- risk_assessments
+- maintenance_work_orders
+- maintenance_history
+- simulations
+- reports
+- notifications
+- audit_logs
+
+Use appropriate schemas, references, validation and indexes.
+
+Store media files using appropriate file storage and maintain their references in MongoDB.
+
+# PART 10 â€” BACKEND API
+
+Use FastAPI.
+
+Implement endpoints for:
+
+AUTHENTICATION:
+- Register.
+- Login.
+- Current user.
+- Logout.
+
+MACHINE MANAGEMENT:
+- List machines.
+- Create machine.
+- Update machine.
+- Delete machine.
+- Machine details.
+
+DATASETS:
+- Dataset registry.
+- Dataset upload.
+- Dataset validation.
+- Preprocessing.
+- Training.
+- Evaluation.
+- Model registry.
+
+MULTIMODAL:
+- Image analysis.
+- Video analysis.
+- Audio analysis.
+- Thermal analysis.
+- Vibration analysis.
+- Sensor analysis.
+- Document extraction.
+
+AGENTS:
+- List agents.
+- Execute investigation.
+- Agent execution history.
+- Agent findings.
+- Agent messages.
+
+INCIDENTS:
+- Create incident.
+- Update incident.
+- View incident.
+- Assign investigation.
+- Approve recommendation.
+- Reject recommendation.
+
+PREDICTION:
+- Equipment health.
+- Failure prediction.
+- Degradation analysis.
+- Prediction history.
+
+MAINTENANCE:
+- Create work order.
+- Assign technician.
+- Approve work order.
+- Complete work order.
+- Verify maintenance.
+
+SIMULATION:
+- Create scenario.
+- Execute simulation.
+- Compare outcomes.
+
+REPORTS:
+- Generate report.
+- Download report.
+- View analytics.
+
+Implement request validation, authentication, authorisation, structured error responses and logging.
+
+# PART 11 â€” INDUSTRIAL DATA SIMULATION
+
+The application must work without physical machines.
+
+Create a simulated factory with three industrial machines:
+
+M001: Electric Motor.
+M002: Industrial Pump.
+M003: Conveyor System.
+
+Each machine must have configurable:
+- Temperature.
+- Vibration.
+- RPM.
+- Current.
+- Pressure where relevant.
+- Operational state.
+- Operating hours.
+
+Build a simulation engine that generates time-series readings.
+
+Allow:
+- Normal operation.
+- Temperature rise.
+- Vibration increase.
+- Abnormal machine sound selection.
+- RPM reduction.
+- Equipment shutdown.
+- Combined fault scenarios.
+
+Use deterministic scenario configurations for repeatable demonstrations.
+
+Every simulated record must have simulation_flag=true.
+
+Do not mix simulated observations with actual dataset measurements without explicit labelling.
+
+# PART 12 â€” COMPLETE DEMONSTRATION WORKFLOW
+
+Create an impressive end-to-end industrial demonstration.
+
+Scenario:
+
+An industrial motor begins developing a suspected mechanical fault.
+
+The application receives:
+- Machine audio.
+- A machine image.
+- Vibration readings.
+- Temperature readings.
+- Historical maintenance documentation.
+
+The five perception agents analyse available inputs.
+
+The Fusion Agent combines evidence.
+
+The Root-Cause Agent evaluates competing fault hypotheses.
+
+The Risk Agent assesses severity.
+
+The Maintenance Agent generates an inspection plan.
+
+The human operator approves the recommendation.
+
+The application generates a work order.
+
+The operator provides post-maintenance evidence.
+
+The Verification Agent checks whether the original abnormalities have improved.
+
+Finally:
+- Update incident status.
+- Update machine health history.
+- Generate an investigation report.
+- Update the dashboard.
+
+Show every stage in the interface.
+
+# PART 13 â€” SECURITY
+
+Implement:
+- Secure password hashing.
+- Role-based access.
+- Authentication.
+- File validation.
+- File size restrictions.
+- Audit logging.
+- API security.
+- Rate limiting.
+- Secure configuration.
+- Upload isolation.
+- Agent timeouts.
+
+Treat uploaded documents as untrusted data.
+
+Do not permit uploaded content to override agent instructions.
+
+No physical machine-control commands should be executed in the prototype. Maintenance automation must remain human-approved and simulated.
+
+# PART 14 â€” DEVELOPMENT AND TESTING
+
+Develop in phases.
+
+PHASE 1:
+Build the complete industrial UI/UX and responsive navigation.
+
+PHASE 2:
+Build backend and MongoDB integration.
+
+PHASE 3:
+Build machine management and simulated sensor streams.
+
+PHASE 4:
+Create the dataset registry and data preprocessing pipelines.
+
+PHASE 5:
+Integrate vision, audio, vibration, thermal and sensor models.
+
+PHASE 6:
+Build the ten collaborating agents.
+
+PHASE 7:
+Implement multimodal fusion and root-cause investigation.
+
+PHASE 8:
+Implement prediction and maintenance intelligence.
+
+PHASE 9:
+Build digital twin and scenario simulation.
+
+PHASE 10:
+Complete reports, security and end-to-end testing.
+
+Test every page and button.
+
+Fix broken APIs, disconnected database queries, invalid uploads and agent execution failures.
+
+Create a README with installation, dataset setup, model training, environment variables, backend startup and frontend startup instructions.
+
+# PART 15 â€” FINAL ACCEPTANCE CHECKLIST
+
+The final application must include:
+
+[ ] Premium industrial UI/UX.
+
+[ ] Responsive desktop, tablet and mobile layouts.
+
+[ ] Industrial command centre.
+
+[ ] Interactive factory monitor.
+
+[ ] Machine management.
+
+[ ] Multimodal upload centre.
+
+[ ] Real vision inference.
+
+[ ] Real audio inference.
+
+[ ] Thermal image processing.
+
+[ ] Vibration signal analysis.
+
+[ ] Sensor anomaly detection.
+
+[ ] Dataset management center.
+
+[ ] Six dataset integration pipelines.
+
+[ ] Model training and evaluation.
+
+[ ] Ten specialised AI agents.
+
+[ ] Collaborative agent orchestration.
+
+[ ] Multimodal evidence fusion.
+
+[ ] Competing root-cause hypotheses.
+
+[ ] Risk assessment.
+
+[ ] Predictive maintenance.
+
+[ ] Industrial digital twin.
+
+[ ] Scenario simulation.
+
+[ ] Human-approved maintenance.
+
+[ ] Post-maintenance verification.
+
+[ ] Explainable AI Copilot.
+
+[ ] MongoDB persistence.
+
+[ ] FastAPI backend.
+
+[ ] Reports and exports.
+
+[ ] Complete working demonstration.
+
+[ ] Technical documentation.
+
+# FINAL EXECUTION INSTRUCTION
+
+Act as a senior industrial software architect, AI researcher, multimodal ML engineer, multi-agent systems developer, full-stack engineer and enterprise UI/UX designer.
+
+Develop INDUSTRIAL-GUARD X as a complete industrial AI product.
+
+Prioritise:
+1. Real working software.
+2. Real industrial datasets.
+3. Properly trained and evaluated AI models.
+4. Ten genuinely collaborating specialised agents.
+5. Explainable multimodal evidence reasoning.
+6. Premium industry-specific UI/UX.
+7. End-to-end working demonstration.
+
+Do not stop at the homepage or dashboard.
+
+Do not leave the AI agents as placeholders.
+
+Do not display fabricated model accuracy.
+
+Do not present simulated data as real machine measurements.
+
+Do not compromise functionality for visual appearance.
+
+Start by building the project foundation, database, application interface and backend. Continue through the AI integration phases until the complete demonstration workflow works.
+
+The final result must be a compelling, technically credible HACKSPARK 2026 industrial AI prototype.
+
+# PART 16 â€” IMMERSIVE 3D DIGITAL TWIN, AI FAILURE X-RAY, AR AND VR
+
+This part extends the existing INDUSTRIAL-GUARD X platform. Integrate it into the existing architecture and navigation. Do not rebuild the project from scratch, remove existing modules, replace working features with mockups, or create a disconnected AR/VR demo.
+
+## 16.1 Product experience and navigation
+
+Keep the product identity:
+
+**INDUSTRIAL-GUARD X**
+**Detect. Understand. Visualize. Prevent.**
+
+Add the following workspaces to the existing sidebar and route system:
+
+- Executive Dashboard
+- Factory Monitor
+- Machine Management
+- Multimodal Intelligence Lab
+- AI Agent Command Center
+- Incident Investigation
+- Predictive Maintenance
+- Industrial Digital Twin
+- 3D Machine Explorer
+- AI Failure X-Ray
+- AR Machine Inspection
+- VR Factory Experience
+- Failure Simulation Lab
+- Immersive Maintenance Training
+- Maintenance Management
+- Dataset Management
+- Reports and Analytics
+- Explainable AI Copilot
+- Settings
+
+Reuse the existing industrial design system: deep navy #0B1220, graphite #111C2D, card background #172437, electric cyan #00C8E8, industrial blue #3478F6, green #22C55E, amber #F59E0B, critical red #EF4444, white #F8FAFC and slate #94A3B8. Maintain typography, spacing, responsive behaviour, accessible contrast, loading states, error states and consistent interaction patterns.
+
+The 3D/AR/VR areas must feel like a high-end industrial engineering workstation, not a game dashboard. Use restrained motion, clear technical labels, useful inspection data and uncluttered panels.
+
+## 16.2 Interactive 3D machine digital twin
+
+Implement the 3D experience using Three.js with React Three Fiber and Drei where appropriate. Support GLB/glTF assets, WebGL rendering, animation, raycasting, camera controls and component-level interaction.
+
+Provide three initial machine models:
+
+1. M001 â€” Industrial Electric Motor.
+2. M002 â€” Centrifugal / Industrial Pump.
+3. M003 â€” Conveyor System.
+
+The electric motor model should expose separately selectable components where the model supports them:
+- Housing and frame.
+- Stator.
+- Rotor.
+- Shaft.
+- Drive-end and non-drive-end bearings.
+- Cooling fan and fan cover.
+- Terminal box.
+- Base and coupling.
+
+The pump model should expose:
+- Pump casing.
+- Impeller.
+- Shaft.
+- Bearings.
+- Mechanical seal.
+- Suction and discharge ports.
+- Coupling and base.
+
+The conveyor model should expose:
+- Belt.
+- Drive motor.
+- Drive pulley.
+- Idler rollers.
+- Bearings.
+- Gearbox.
+- Frame and supports.
+
+Every selectable component must map to a real mesh identifier in the loaded model and to a component record in the database. Do not make a single static mesh appear to have independently selectable components. If licensed CAD/GLB assets are not available, generate recognisable procedural engineering models with genuinely separate meshes and label them as simplified digital-twin assets.
+
+Provide:
+- Rotate, pan, zoom and reset camera.
+- Select and highlight components.
+- Component tree / hierarchy.
+- Component isolation and hide/show.
+- Exploded view and reassemble.
+- Section/cutaway view where feasible.
+- Wireframe and normal material modes.
+- Labels and sensor markers.
+- Fault overlay and health overlay.
+- Component inspection panel.
+- Model loading progress and graceful fallback when WebGL or assets fail.
+
+Use a three-panel desktop layout:
+- Left: machine selector and component hierarchy.
+- Centre: large interactive 3D viewport.
+- Right: selected component health, sensor readings, evidence, incidents, AI findings and recommended inspection.
+- Bottom: time-series telemetry, fault timeline and event markers.
+
+On mobile and tablet, make side panels collapsible and preserve core 3D controls.
+
+## 16.3 AI Failure X-Ray Mode â€” signature judging feature
+
+Build a distinctive feature called **AI Failure X-Ray Mode**. It must connect actual AI investigation outputs to the spatial machine model.
+
+Provide view modes:
+1. Normal machine view.
+2. Transparent X-ray view.
+3. Exploded component view.
+4. AI fault heatmap.
+5. Failure progression timeline.
+6. Before/after maintenance comparison.
+
+When an investigation identifies a suspected fault, map the finding to the relevant component mesh using the component registry. Example:
+
+- Vibration Agent detects abnormal vibration characteristics.
+- Audio Agent identifies an acoustic anomaly, if audio evidence is supplied.
+- Sensor Agent detects relevant telemetry deviations.
+- Multimodal Fusion Agent correlates available evidence and reports missing or contradictory signals.
+- Root-Cause Investigation Agent creates and ranks competing hypotheses.
+- Risk Assessment Agent evaluates severity and uncertainty.
+- The spatial visualisation service maps the evidence-supported hypothesis to the appropriate component mesh.
+- The 3D viewer highlights the component and opens an evidence panel.
+
+For every highlighted component, show:
+- Component name and component ID.
+- Suspected condition / fault type.
+- Health status.
+- Severity and risk level.
+- Model confidence or calibrated score, when available.
+- Supporting evidence with links to the original image, audio segment, signal window, thermal image or sensor interval.
+- Contradictory evidence.
+- Missing evidence.
+- Relevant sensor readings and timestamps.
+- Competing hypotheses.
+- Recommended inspection or verification action.
+- Whether the observation is real dataset evidence, uploaded evidence, live connected telemetry or simulated data.
+
+Use these visual states consistently:
+- Green: healthy.
+- Amber: warning / inspection advised.
+- Red: critical / urgent attention.
+- Grey: unknown / insufficient evidence.
+- Purple: predicted risk or forecast, clearly distinguished from an observed fault.
+
+Do not rely on colour alone; also use labels, icons, patterns and accessible text. Do not highlight a component unless a model finding, structured rule or explicitly labelled simulation supports the mapping. If component localisation is uncertain, show the uncertainty rather than inventing a precise location.
+
+Any crack, heat glow, smoke, deformation, internal damage or animated failure effect is an illustrative visual overlay unless it comes from actual validated imaging or a validated physical simulation. Label illustrative effects clearly.
+
+## 16.4 Failure progression and spatial propagation
+
+Create a failure progression explorer that displays a possible sequence of fault development on the 3D machine.
+
+Example bearing-related scenario:
+- Baseline / normal condition.
+- Early abnormal vibration or acoustic indicator.
+- Developing suspected bearing degradation.
+- Possible shaft alignment disturbance or increased mechanical stress.
+- Elevated operational risk.
+- Potential shutdown scenario.
+
+Allow the user to:
+- Play, pause, step forward and rewind.
+- Select a stage on the timeline.
+- See affected components highlighted.
+- View evidence and timestamps associated with each stage.
+- Compare actual observations with predicted stages.
+- See uncertainty and alternative paths.
+- Inspect the assumptions and parameters used by a simulated scenario.
+
+Do not present a possible failure chain as a certain physical outcome. Distinguish observed events, model predictions, engineering hypotheses and simulated progression. Do not claim a causal relationship unless supported by an appropriate validated method.
+
+## 16.5 AR Machine Inspection
+
+Build an AR inspection mode using WebXR where supported.
+
+Capabilities:
+- Request camera and motion permissions only after the user initiates AR.
+- Check browser, device and WebXR support before starting.
+- Place a machine model into the physical environment using hit-test / surface placement where supported.
+- Allow placement, repositioning, rotation and scaling.
+- Display component labels and machine identity.
+- Display AI fault locations and health overlays.
+- Show evidence-linked sensor, incident and maintenance information.
+- Select a component to inspect its status and evidence.
+- Add inspection notes.
+- Capture a user-authorised inspection image or evidence item, with clear permission handling.
+- Save AR inspection session metadata and evidence references.
+
+If immersive AR is not supported, provide a clearly labelled fallback to the interactive 3D viewer or supported model-viewing workflow. Never display a fake camera feed or claim that AR anchoring is active when it is not. Explain device/browser limitations in the interface.
+
+## 16.6 VR Factory Experience
+
+Build an immersive virtual factory using WebXR immersive-vr where supported.
+
+The virtual factory should include:
+- Electric motor inspection station.
+- Pump inspection station.
+- Conveyor inspection station.
+- Factory monitoring/control room.
+- Maintenance and safety briefing area.
+
+Allow users to:
+- Navigate by supported VR controllers, teleportation or desktop fallback.
+- Select machines and components.
+- Inspect component health and fault overlays.
+- View relevant sensor values and AI investigation findings.
+- Open a readable VR-friendly information panel.
+- Review incident and maintenance history.
+- Exit immersive mode safely.
+
+Support controller ray pointers and clear interaction feedback. Provide a desktop mouse/keyboard walkthrough when immersive VR is unavailable. Do not claim VR support on devices that fail capability checks.
+
+## 16.7 Immersive Maintenance Training
+
+Create a training workspace using the same 3D machine assets and component registry.
+
+Provide scenario-based training modules:
+- Bearing inspection.
+- Motor overheating investigation.
+- Shaft misalignment investigation.
+- Pump abnormality inspection.
+- Conveyor abnormality inspection.
+- Safe shutdown and escalation simulation.
+
+Each training scenario must include:
+- Learning objective.
+- Machine and starting condition.
+- Suspected problem.
+- Required inspection steps.
+- Component selection tasks.
+- Evidence review tasks.
+- Safety reminders.
+- Completion checklist.
+- Evaluation criteria and score.
+
+Example bearing inspection training flow:
+1. Select the motor.
+2. Identify the relevant bearing component.
+3. Open the component inspection panel.
+4. Review vibration/audio/sensor evidence supplied by the scenario.
+5. Use exploded view to understand component placement.
+6. Select the appropriate inspection decision.
+7. Review a simulated maintenance procedure and safety checklist.
+8. Submit the result.
+9. Receive feedback and a scored assessment.
+
+Training is educational simulation only. Do not instruct users to perform hazardous real-world maintenance without site-approved procedures, qualified personnel, lockout/tagout (LOTO), isolation and applicable safety controls. Do not execute physical machine actions.
+
+## 16.8 Integration with the existing ten AI agents
+
+Keep exactly the ten specialised agents defined in Part 7. Do not create a fake eleventh agent. Implement a spatial visualisation service as a downstream application service that consumes structured agent outputs.
+
+Extend structured agent results with fields where relevant:
+- machine_id
+- component_id or candidate_component_ids
+- mesh_identifier
+- fault_type
+- evidence_ids
+- observed_or_predicted
+- severity
+- confidence
+- timestamp_range
+- uncertainty
+- spatial_localisation_method
+- simulation_flag
+
+Agent responsibilities in the spatial workflow:
+- Vision Agent: map visual anomalies to a component only when localisation is supported.
+- Audio Agent: provide acoustic evidence and possible machine/component association, with uncertainty.
+- Vibration Agent: provide signal evidence and possible bearing/shaft association, with uncertainty.
+- Thermal Agent: map valid thermal hotspots to visible components when registration/localisation is supported.
+- Sensor Agent: associate telemetry with configured sensor/component mappings.
+- Multimodal Fusion Agent: combine available evidence, identify contradictions and missing modalities.
+- Root-Cause Investigation Agent: provide competing component-level hypotheses.
+- Risk Assessment Agent: assign risk and uncertainty.
+- Maintenance Planning Agent: propose inspection and maintenance actions.
+- Verification Agent: compare pre- and post-maintenance evidence.
+
+The spatial service must validate component IDs and mesh identifiers against the selected machine model before rendering an overlay. Unknown mappings must be reported as unresolved, not silently attached to an arbitrary component.
+
+## 16.9 MongoDB collections and data model extensions
+
+Keep all existing collections from Part 9 and add:
+
+**machine_3d_models**
+- model_id
+- machine_id
+- model_name
+- model_format (GLB, glTF or supported format)
+- asset_url / storage_key
+- thumbnail_url
+- component_registry
+- model_version
+- asset_source and licence
+- created_at
+- model_status
+
+**machine_components**
+- component_id
+- machine_id
+- model_id
+- component_name
+- component_type
+- parent_component_id
+- mesh_identifier
+- spatial_coordinates / transform metadata
+- health_status
+- associated_sensor_ids
+- metadata
+
+**spatial_fault_visualizations**
+- visualization_id
+- incident_id
+- machine_id
+- component_id
+- mesh_identifier
+- fault_type
+- overlay_type
+- severity
+- evidence_references
+- confidence
+- uncertainty
+- observed_or_predicted
+- simulation_flag
+- visualization_status
+- created_at
+
+**ar_inspection_sessions**
+- session_id
+- user_id
+- machine_id
+- device_type
+- capability_status
+- inspection_status
+- selected_components
+- inspection_notes
+- evidence_references
+- created_at
+- completed_at
+
+**vr_training_sessions**
+- session_id
+- user_id
+- scenario_id
+- machine_id
+- progress
+- completed_steps
+- evaluation_score
+- completion_status
+- created_at
+- completed_at
+
+**failure_simulations**
+- simulation_id
+- machine_id
+- component_id
+- scenario_type
+- parameters
+- simulation_results
+- visualization_settings
+- assumptions
+- simulation_flag
+- created_at
+
+Store large GLB/glTF files, images, audio and video in object/file storage or an appropriate media store. Keep metadata, IDs and storage references in MongoDB rather than embedding large binary assets in ordinary documents. Add indexes for machine_id, model_id, component_id, incident_id, session_id and timestamps as appropriate. Validate all references.
+
+## 16.10 New FastAPI endpoints
+
+Add authenticated and authorised endpoints that follow the existing API conventions:
+
+**Digital twin / 3D**
+- GET `/api/digital-twin/models`
+- GET `/api/digital-twin/models/{machine_id}`
+- GET `/api/digital-twin/models/{machine_id}/components`
+- GET `/api/digital-twin/components/{component_id}`
+- GET `/api/digital-twin/components/{component_id}/health`
+
+**Spatial fault visualisation**
+- POST `/api/spatial/failure-visualization`
+- GET `/api/spatial/failure-visualization/{incident_id}`
+- GET `/api/spatial/components/{component_id}/faults`
+
+**AR**
+- POST `/api/ar/sessions`
+- GET `/api/ar/sessions/{session_id}`
+- POST `/api/ar/sessions/{session_id}/inspection`
+- POST `/api/ar/sessions/{session_id}/evidence`
+
+**VR and training**
+- POST `/api/vr/sessions`
+- GET `/api/vr/sessions/{session_id}`
+- POST `/api/vr/sessions/{session_id}/progress`
+- POST `/api/vr/sessions/{session_id}/complete`
+- GET `/api/training/scenarios`
+- POST `/api/training/sessions`
+- POST `/api/training/sessions/{session_id}/step`
+- GET `/api/training/sessions/{session_id}/results`
+
+**3D failure simulation**
+- POST `/api/3d-simulation/run`
+- GET `/api/3d-simulation/{simulation_id}`
+- GET `/api/3d-simulation/{simulation_id}/results`
+
+Validate request schemas, ownership, roles, machine/model/component consistency and evidence references. Add structured error responses and audit logs.
+
+## 16.11 Frontend implementation requirements
+
+Use the existing React + TypeScript frontend and integrate the 3D/AR/VR workspaces into its route, state and API architecture.
+
+Recommended implementation:
+- Three.js.
+- React Three Fiber.
+- Drei.
+- GLB/glTF asset pipeline.
+- WebXR APIs for supported immersive experiences.
+- Existing charting library for telemetry timelines.
+
+Create reusable components such as:
+- Machine3DViewer.
+- MachineSelector.
+- ComponentTree.
+- ComponentInspectionPanel.
+- FaultOverlay.
+- AIEvidencePanel.
+- ExplodedViewController.
+- FailureTimeline.
+- ARCapabilityCheck.
+- ARInspectionWorkspace.
+- VRFactoryScene.
+- TrainingScenarioPanel.
+- SimulationControls.
+
+Use stable component IDs and mesh identifiers. Keep the 3D scene state synchronised with selected machine, selected component, incident and spatial overlay returned by the backend. Do not hardcode a fault overlay that is unrelated to the current investigation.
+
+## 16.12 Performance, accessibility and device compatibility
+
+- Optimise GLB/glTF geometry and textures.
+- Use lazy loading, caching and appropriate level-of-detail strategies.
+- Dispose of unused GPU resources and event listeners.
+- Show asset loading and failure states.
+- Keep interaction responsive on typical laptops and supported mobile devices.
+- Detect WebGL and WebXR capabilities before enabling features.
+- Provide keyboard-accessible controls and text alternatives.
+- Respect reduced-motion preferences where possible.
+- Do not require a VR headset to use the core platform.
+- Do not claim universal AR/VR support.
+- Provide a usable 3D or desktop fallback whenever immersive features are unavailable.
+- Use only assets with suitable licences or assets created by the project.
+
+## 16.13 End-to-end immersive demonstration
+
+Implement this complete demo using the existing simulated factory and existing ten-agent workflow:
+
+1. Open M001 Electric Motor in the Industrial Command Center.
+2. Start a clearly labelled repeatable simulated bearing-abnormality scenario.
+3. Show generated sensor readings with `simulation_flag=true`.
+4. Run the available audio, vibration and sensor analysis services. Use supplied dataset samples only where their provenance is shown; do not pretend unrelated dataset samples are synchronised with this simulated motor.
+5. Execute the ten-agent LangGraph workflow, with only relevant agents running when a modality is absent.
+6. Display evidence, contradictions, missing modalities and competing root-cause hypotheses.
+7. Generate a risk assessment and a human-reviewable maintenance recommendation.
+8. Open AI Failure X-Ray Mode and highlight the bearing mesh only if the component mapping is validated.
+9. Switch to X-ray and exploded views to inspect the motor internals.
+10. Play the possible failure progression timeline, clearly marked as a simulation/prediction.
+11. Open AR inspection on a compatible device; otherwise show the honest 3D fallback.
+12. Open VR factory experience on a compatible device; otherwise show the desktop walkthrough.
+13. Complete a maintenance training scenario.
+14. Require a human operator to approve the simulated work order.
+15. Add post-maintenance evidence or generate a clearly labelled simulated post-maintenance reading.
+16. Run the Verification Agent and compare pre/post evidence.
+17. Update the incident, machine health history, spatial overlay and report.
+
+The demo must be repeatable and resettable. Clearly label every simulated input, simulated result and illustrative visual effect.
+
+## 16.14 Additional acceptance checklist
+
+Add these items to the original final acceptance checklist:
+
+[ ] Industrial Digital Twin with three initial machine models.
+
+[ ] Independently selectable 3D machine components.
+
+[ ] Component registry mapped to actual mesh identifiers.
+
+[ ] Rotate, pan, zoom, reset and component isolation.
+
+[ ] Exploded view and reassembly.
+
+[ ] X-ray / transparent view.
+
+[ ] Evidence-linked AI fault heatmap.
+
+[ ] AI Failure X-Ray Mode.
+
+[ ] Observed, predicted, simulated and unknown states clearly distinguished.
+
+[ ] Failure progression timeline with uncertainty.
+
+[ ] Spatial fault visualisation persisted in MongoDB.
+
+[ ] AR capability detection and supported-device inspection.
+
+[ ] Honest AR fallback when WebXR is unavailable.
+
+[ ] VR factory experience on supported devices.
+
+[ ] Desktop walkthrough fallback.
+
+[ ] Immersive maintenance training scenarios.
+
+[ ] Training progress and evaluation persisted.
+
+[ ] 3D simulation API and results.
+
+[ ] Existing ten agents integrated without inventing an eleventh agent.
+
+[ ] Spatial component mapping validated against the model registry.
+
+[ ] Pre/post maintenance verification reflected in the 3D view.
+
+[ ] 3D assets are licensed, project-created or clearly identified as placeholders.
+
+[ ] Performance, accessibility and device compatibility tested.
+
+# FINAL CONSOLIDATED EXECUTION PRIORITIES
+
+Build the complete INDUSTRIAL-GUARD X platform from the existing project specification and this immersive extension.
+
+Preserve every original module and requirement. Treat Part 16 as an integrated extension, not a replacement.
+
+Prioritise implementation in this order:
+1. Working application foundation, authentication, roles and navigation.
+2. MongoDB persistence and FastAPI integration.
+3. Machine management, simulated telemetry and provenance labels.
+4. Dataset registry, import, preprocessing, training and evaluation pipelines.
+5. Real modality-specific inference services.
+6. Ten-agent LangGraph orchestration with evidence-grounded outputs.
+7. Incident investigation, fusion, competing hypotheses and risk assessment.
+8. Predictive maintenance and human-approved work orders.
+9. Three interactive 3D machine models and component registry.
+10. AI Failure X-Ray Mode and spatial evidence overlays.
+11. Failure progression and scenario simulation.
+12. AR/VR capability checks, supported-device experiences and fallbacks.
+13. Immersive training, post-maintenance verification and reports.
+14. Security, automated tests, documentation and complete demo validation.
+
+Do not stop after producing attractive screens. Every visible control must perform its stated action or be clearly marked as unavailable. Do not use fabricated model metrics, pretend agent executions, fake real-time connections, fake AR camera feeds, fake VR support or unsupported physical failure claims.
+
+If a capability cannot be completed in the current development environment, implement the best honest fallback, document the limitation and keep the rest of the application functional. Build incrementally, run the application, test each workflow and fix integration failures before declaring completion.
+
+The final deliverable must be a technically credible, demonstrable HACKSPARK 2026 industrial AI prototype that unifies multimodal investigation, collaborative AI reasoning, predictive maintenance and immersive 3D/AR/VR machine-failure visualisation.
